@@ -71,12 +71,12 @@ func RestoreReminder(id ReminderID, userID, message string, remindAt time.Time, 
 }
 
 // Getters
-func (r *Reminder) ID() ReminderID      { return r.id }
-func (r *Reminder) UserID() string      { return r.userID }
-func (r *Reminder) Message() string     { return r.message }
-func (r *Reminder) RemindAt() time.Time { return r.remindAt }
+func (r *Reminder) ID() ReminderID       { return r.id }
+func (r *Reminder) UserID() string       { return r.userID }
+func (r *Reminder) Message() string      { return r.message }
+func (r *Reminder) RemindAt() time.Time  { return r.remindAt }
 func (r *Reminder) Frequency() Frequency { return r.frequency }
-func (r *Reminder) IsActive() bool      { return r.isActive }
+func (r *Reminder) IsActive() bool       { return r.isActive }
 func (r *Reminder) CreatedAt() time.Time { return r.createdAt }
 
 // Deactivate деактивує нагадування

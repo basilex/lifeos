@@ -11,14 +11,14 @@ import (
 )
 
 type transactionRow struct {
-	ID          string    `db:"id"`
-	UserID      string    `db:"user_id"`
-	Amount      float64   `db:"amount"`
-	Category    string    `db:"category"`
-	Type        string    `db:"type"`
+	ID          string         `db:"id"`
+	UserID      string         `db:"user_id"`
+	Amount      float64        `db:"amount"`
+	Category    string         `db:"category"`
+	Type        string         `db:"type"`
 	Description sql.NullString `db:"description"`
-	Date        time.Time `db:"date"`
-	CreatedAt   time.Time `db:"created_at"`
+	Date        time.Time      `db:"date"`
+	CreatedAt   time.Time      `db:"created_at"`
 }
 
 type financeRepository struct {
@@ -35,13 +35,13 @@ func (r *financeRepository) Save(ctx context.Context, t *finance.Transaction) er
 		VALUES (:id, :user_id, :amount, :category, :type, :description, :date, :created_at)
 	`
 	row := transactionRow{
-		ID:          string(t.ID()),
-		UserID:      t.UserID(),
-		Amount:      t.Amount(),
-		Category:    t.Category(),
-		Type:        string(t.Type()),
-		Date:        t.Date(),
-		CreatedAt:   t.CreatedAt(),
+		ID:        string(t.ID()),
+		UserID:    t.UserID(),
+		Amount:    t.Amount(),
+		Category:  t.Category(),
+		Type:      string(t.Type()),
+		Date:      t.Date(),
+		CreatedAt: t.CreatedAt(),
 	}
 	if t.Description() != "" {
 		row.Description = sql.NullString{String: t.Description(), Valid: true}

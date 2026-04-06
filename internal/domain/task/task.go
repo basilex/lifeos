@@ -43,15 +43,15 @@ func NewTask(id TaskID, userID, title string, priority Priority) (*Task, error) 
 }
 
 // Getters
-func (t *Task) ID() TaskID             { return t.id }
-func (t *Task) UserID() string          { return t.userID }
-func (t *Task) Title() string           { return t.title }
-func (t *Task) Description() string     { return t.description }
-func (t *Task) Priority() Priority      { return t.priority }
-func (t *Task) Status() Status          { return t.status }
-func (t *Task) Deadline() *time.Time    { return t.deadline }
-func (t *Task) CreatedAt() time.Time    { return t.createdAt }
-func (t *Task) UpdatedAt() time.Time    { return t.updatedAt }
+func (t *Task) ID() TaskID           { return t.id }
+func (t *Task) UserID() string       { return t.userID }
+func (t *Task) Title() string        { return t.title }
+func (t *Task) Description() string  { return t.description }
+func (t *Task) Priority() Priority   { return t.priority }
+func (t *Task) Status() Status       { return t.status }
+func (t *Task) Deadline() *time.Time { return t.deadline }
+func (t *Task) CreatedAt() time.Time { return t.createdAt }
+func (t *Task) UpdatedAt() time.Time { return t.updatedAt }
 
 // Setters with logic
 func (t *Task) SetTitle(title string) {

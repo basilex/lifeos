@@ -107,7 +107,7 @@ func (s *financeService) ListRecentTransactions(ctx context.Context, userID stri
 	// but better update the repo. For now, let's assume we want last 30 days.
 	from := time.Now().AddDate(0, 0, -30)
 	to := time.Now()
-	
+
 	transactions, err := s.repo.FindByUserID(ctx, userID, from, to)
 	if err != nil {
 		return nil, err

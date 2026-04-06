@@ -18,14 +18,14 @@ const (
 
 // Transaction представляє грошову операцію
 type Transaction struct {
-	id          TransactionID
-	userID      string
-	amount      float64
-	category    string
+	id              TransactionID
+	userID          string
+	amount          float64
+	category        string
 	transactionType TransactionType
-	description string
-	date        time.Time
-	createdAt   time.Time
+	description     string
+	date            time.Time
+	createdAt       time.Time
 }
 
 // NewTransaction створює нову транзакцію з валідацією
@@ -58,14 +58,14 @@ func NewTransaction(id TransactionID, userID string, amount float64, category st
 }
 
 // Getters
-func (t *Transaction) ID() TransactionID           { return t.id }
-func (t *Transaction) UserID() string              { return t.userID }
-func (t *Transaction) Amount() float64             { return t.amount }
-func (t *Transaction) Category() string            { return t.category }
-func (t *Transaction) Type() TransactionType       { return t.transactionType }
-func (t *Transaction) Description() string         { return t.description }
-func (t *Transaction) Date() time.Time             { return t.date }
-func (t *Transaction) CreatedAt() time.Time        { return t.createdAt }
+func (t *Transaction) ID() TransactionID     { return t.id }
+func (t *Transaction) UserID() string        { return t.userID }
+func (t *Transaction) Amount() float64       { return t.amount }
+func (t *Transaction) Category() string      { return t.category }
+func (t *Transaction) Type() TransactionType { return t.transactionType }
+func (t *Transaction) Description() string   { return t.description }
+func (t *Transaction) Date() time.Time       { return t.date }
+func (t *Transaction) CreatedAt() time.Time  { return t.createdAt }
 
 // SetDescription встановлює опис для транзакції
 func (t *Transaction) SetDescription(desc string) {

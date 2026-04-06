@@ -49,9 +49,9 @@ func TestNewTask(t *testing.T) {
 
 func TestTask_Complete(t *testing.T) {
 	task, _ := NewTask("t1", "u1", "Title", Medium)
-	
+
 	task.Complete()
-	
+
 	if task.Status() != Done {
 		t.Errorf("Status() = %v, want Done", task.Status())
 	}
@@ -60,9 +60,9 @@ func TestTask_Complete(t *testing.T) {
 func TestTask_SetTitle(t *testing.T) {
 	task, _ := NewTask("t1", "u1", "Old Title", Medium)
 	newTitle := "New Title"
-	
+
 	task.SetTitle(newTitle)
-	
+
 	if task.Title() != newTitle {
 		t.Errorf("Title() = %v, want %v", task.Title(), newTitle)
 	}

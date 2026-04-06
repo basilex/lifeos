@@ -35,7 +35,7 @@ func NewReminderScheduler(repo reminder.Repository, callback ReminderCallback, l
 // Start запускає цикл опитування бази даних
 func (s *ReminderScheduler) Start(ctx context.Context) {
 	s.logger.Info("starting reminder scheduler")
-	
+
 	ticker := time.NewTicker(1 * time.Minute)
 	defer ticker.Stop()
 
@@ -95,7 +95,7 @@ func (s *ReminderScheduler) schedule(ctx context.Context, r *reminder.Reminder) 
 
 	s.timers[r.ID()] = time.AfterFunc(delay, func() {
 		s.logger.Info("executing reminder", slog.String("id", string(r.ID())))
-		
+
 		if err := s.callback(ctx, r); err != nil {
 			s.logger.Error("failed to execute reminder callback", slog.String("id", string(r.ID())), slog.String("error", err.Error()))
 		}

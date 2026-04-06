@@ -11,14 +11,14 @@ import (
 )
 
 type habitRow struct {
-	ID          string       `db:"id"`
-	UserID      string       `db:"user_id"`
-	Title       string       `db:"title"`
-	Description sql.NullString `db:"description"`
-	CurrentStreak int        `db:"current_streak"`
-	MaxStreak     int        `db:"max_streak"`
-	LastCheckIn   sql.NullTime `db:"last_check_in"`
-	CreatedAt     time.Time    `db:"created_at"`
+	ID            string         `db:"id"`
+	UserID        string         `db:"user_id"`
+	Title         string         `db:"title"`
+	Description   sql.NullString `db:"description"`
+	CurrentStreak int            `db:"current_streak"`
+	MaxStreak     int            `db:"max_streak"`
+	LastCheckIn   sql.NullTime   `db:"last_check_in"`
+	CreatedAt     time.Time      `db:"created_at"`
 }
 
 type habitRepository struct {

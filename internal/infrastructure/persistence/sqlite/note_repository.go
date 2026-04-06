@@ -12,14 +12,14 @@ import (
 )
 
 type noteRow struct {
-	ID         string       `db:"id"`
-	UserID     string       `db:"user_id"`
-	Title      string       `db:"title"`
-	Content    string       `db:"content"`
-	IsArchived bool         `db:"is_archived"`
-	ArchivedAt sql.NullTime `db:"archived_at"`
-	CreatedAt  time.Time    `db:"created_at"`
-	UpdatedAt  time.Time    `db:"updated_at"`
+	ID         string         `db:"id"`
+	UserID     string         `db:"user_id"`
+	Title      string         `db:"title"`
+	Content    string         `db:"content"`
+	IsArchived bool           `db:"is_archived"`
+	ArchivedAt sql.NullTime   `db:"archived_at"`
+	CreatedAt  time.Time      `db:"created_at"`
+	UpdatedAt  time.Time      `db:"updated_at"`
 	Tags       sql.NullString `db:"tags"`
 }
 

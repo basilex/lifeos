@@ -46,11 +46,11 @@ func NewHabit(id HabitID, userID, title string) (*Habit, error) {
 }
 
 // Getters
-func (h *Habit) ID() HabitID          { return h.id }
-func (h *Habit) UserID() string       { return h.userID }
-func (h *Habit) Title() string        { return h.title }
-func (h *Habit) Description() string  { return h.description }
-func (h *Habit) Streak() Streak       { return h.streak }
+func (h *Habit) ID() HabitID             { return h.id }
+func (h *Habit) UserID() string          { return h.userID }
+func (h *Habit) Title() string           { return h.title }
+func (h *Habit) Description() string     { return h.description }
+func (h *Habit) Streak() Streak          { return h.streak }
 func (h *Habit) LastCheckIn() *time.Time { return h.lastCheckIn }
 
 // MarkDone відмічає виконання звички та оновлює серію
@@ -60,7 +60,7 @@ func (h *Habit) MarkDone() {
 
 	if h.lastCheckIn != nil {
 		lastDate := time.Date(h.lastCheckIn.Year(), h.lastCheckIn.Month(), h.lastCheckIn.Day(), 0, 0, 0, 0, h.lastCheckIn.Location())
-		
+
 		if lastDate.Equal(today) {
 			return // Вже відмічено сьогодні
 		}
